@@ -1,0 +1,21 @@
+[deps]
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+EstimationToolkit = "3fff6bea-05b7-4b28-b451-a885f78558b1"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+OrbitalMechanics = "250cb768-ee57-4cca-8e52-7aae82f4f625"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+EstimationToolkit = {url = "https://github.com/OrbitAR7/EstimationToolkit.jl", rev = "main"}
+OrbitalMechanics = {url = "https://github.com/OrbitAR7/orbital-mechanics-jl", rev = "main"}
+
+[compat]
+Distributions = "0.25"
+Plots = "1"
+StaticArrays = "1"
+julia = "1.11"
