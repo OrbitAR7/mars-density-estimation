@@ -1,5 +1,7 @@
 # mars-density-estimation
 
+[![CI](https://github.com/OrbitAR7/mars-density-estimation/actions/workflows/CI.yml/badge.svg)](https://github.com/OrbitAR7/mars-density-estimation/actions/workflows/CI.yml)
+
 How well can a spacecraft estimate the Martian atmosphere's density from its own measurements, and how far ahead is that estimate useful? Two small Monte Carlo studies, one for atmospheric entry and one for an aerobraking drag pass.
 
 Both are built on two of my Julia packages:
