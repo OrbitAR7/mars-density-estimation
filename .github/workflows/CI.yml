@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         version: ['1.11', '1']
-        study: [entry, aerobraking]
+        study: [entry, aerobraking, campaign]
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
