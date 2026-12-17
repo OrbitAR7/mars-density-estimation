@@ -110,11 +110,12 @@ end
 """
 Truth pass. 1: `integrate_to_event` finds periapsis (r.v = 0) from the 160 km inbound state. 2: march in
 0.25 s `integrate` segments on a grid ending exactly at periapsis (so 1 Hz samples land on integer lead
-times), through the outbound leg to 160 km, tracking the peak of 0.5 rho V^3.
+times), through the outbound leg to 160 km, tracking the peak of 0.5 rho V^3. `ra` is the apoapsis radius of the
+incoming orbit (default: the fixed Odyssey-class value used throughout this study).
 """
-function simulate(T::Truth; rtol = 1e-10, atol = 1e-9)
+function simulate(T::Truth; rtol = 1e-10, atol = 1e-9, ra = R_APO)
     f = x -> deriv(x, T)
-    x0 = initial_state(T.hp)
+    x0 = initial_state(T.hp, ra)
     g = x -> x[1] * x[3] + x[2] * x[4]
     xp, tp = integrate_to_event(f, g, x0; t_max = 1500.0, rtol, atol)
     N = floor(Int, tp)

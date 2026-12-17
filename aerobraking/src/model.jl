@@ -21,11 +21,11 @@ rho_nom(h) = RHO_REF * exp((H_REF - h) / H_SCALE)
 heat_rate(rho, V) = 0.5 * rho * V^3
 const W_M2_TO_W_CM2 = 1e-4
 
-"Inbound state at the 160 km interface on the orbit with periapsis altitude `hp` (periapsis on +x, counter-clockwise). x5 = along-track distance s."
-function initial_state(hp)
+"Inbound state at the 160 km interface on the orbit with periapsis altitude `hp` and apoapsis radius `ra` (periapsis on +x, counter-clockwise). x5 = along-track distance s."
+function initial_state(hp, ra = R_APO)
     rp = R_MARS + hp
-    a = (rp + R_APO) / 2
-    e = (R_APO - rp) / (R_APO + rp)
+    a = (rp + ra) / 2
+    e = (ra - rp) / (ra + rp)
     p = a * (1 - e^2)
     hh = sqrt(MU * p)
     ν = -acos((p / R_ATM - 1) / e)
